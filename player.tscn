@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://1bwtokj7ey2g"]
+
+[ext_resource type="Script" uid="uid://c3u684xoifn6v" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pqv"]
+
+[node name="Player" type="CharacterBody2D" unique_id=866413950]
+script = ExtResource("1_4flbx")
+
+[node name="PlayerCollider" type="CollisionShape2D" parent="." unique_id=471342119]
+shape = SubResource("CapsuleShape2D_onrkg")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=333560269]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=866122610]
+
+[node name="HurtboxCollider" type="CollisionShape2D" parent="Hurtbox" unique_id=219288013]
+shape = SubResource("CapsuleShape2D_i3pqv")
+
+[node name="LeftWallChecker" type="RayCast2D" parent="." unique_id=1511883580]
+target_position = Vector2(12, 0)
+
+[node name="RightWallChecker" type="RayCast2D" parent="." unique_id=481449019]
+target_position = Vector2(-12, 0)
