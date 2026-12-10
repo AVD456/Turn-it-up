@@ -11,13 +11,30 @@ config_version=5
 [application]
 
 config/name="Turn it up"
-run/main_scene="uid://um8urk4fj1ow"
+run/main_scene="uid://btk2202f0lwot"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Assets/icon.svg"
+
+[autoload]
+
+GameState="*uid://btn6v0qwec0ns"
+Conductor="*uid://ddq6ccywcr3no"
+
+[display]
+
+window/size/viewport_width=384
+window/size/viewport_height=216
+window/size/mode=2
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+player=""
+rooms=""
 
 [input]
 

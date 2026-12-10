@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://wve8g58bx10s"]
+
+[ext_resource type="Script" uid="uid://cm2uel15ie3gr" path="res://Scripts/saw.gd" id="1_jp1mk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fw6ag"]
+
+[node name="Saw" type="Node2D" unique_id=2008635482]
+script = ExtResource("1_jp1mk")
+metadata/_custom_type_script = "uid://71grdvddqx1w"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1971774416]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=498931743]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=221337205]
+shape = SubResource("CircleShape2D_fw6ag")

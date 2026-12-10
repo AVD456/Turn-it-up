@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cwxl8b6sx2qsl"]
+
+[ext_resource type="Script" uid="uid://bh2u5r3richlq" path="res://Scripts/test_conductor.gd" id="1_ra62i"]
+[ext_resource type="AudioStream" uid="uid://bs0d52hoogpkq" path="res://Music/Beat.wav" id="2_1d5y7"]
+
+[node name="test_conductor" type="Node2D" unique_id=1840019400]
+script = ExtResource("1_ra62i")
+
+[node name="flash" type="ColorRect" parent="." unique_id=1313294264]
+offset_left = 180.0
+offset_top = 78.0
+offset_right = 220.0
+offset_bottom = 118.0
+
+[node name="mover" type="ColorRect" parent="." unique_id=139997996]
+offset_left = 177.0
+offset_top = 146.0
+offset_right = 217.0
+offset_bottom = 186.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=876092202]
+stream = ExtResource("2_1d5y7")

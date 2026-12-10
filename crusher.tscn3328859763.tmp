@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ga8r2o6lw4dl"]
+
+[ext_resource type="Script" uid="uid://bhjuaub7n7pmn" path="res://crusher.gd" id="1_312g6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nyuve"]
+size = Vector2(32, 32)
+
+[node name="Crusher" type="Node2D" unique_id=131367293]
+script = ExtResource("1_312g6")
+metadata/_custom_type_script = "uid://71grdvddqx1w"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=163302885]
+
+[node name="ColorRect" type="ColorRect" parent="Sprite" unique_id=1603185537]
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="Hitbox" type="Area2D" parent="Sprite" unique_id=767186893]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite/Hitbox" unique_id=1087677083]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_nyuve")
