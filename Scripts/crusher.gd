@@ -11,7 +11,7 @@ extends Hazard
 
 func _ready() -> void:
 	hitbox.body_entered.connect(_on_hit)
-	offset = 1.0
+	offset += 1.0
 	
 func update(cycle : float):
 

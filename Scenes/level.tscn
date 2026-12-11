@@ -9,7 +9,9 @@
 [ext_resource type="AudioStream" uid="uid://bs0d52hoogpkq" path="res://Music/Beat.wav" id="7_754fn"]
 [ext_resource type="PackedScene" uid="uid://wve8g58bx10s" path="res://Scenes/saw.tscn" id="8_754fn"]
 [ext_resource type="PackedScene" uid="uid://ga8r2o6lw4dl" path="res://Scenes/crusher.tscn" id="9_bvt00"]
-[ext_resource type="PackedScene" uid="uid://b67ntesgxfekt" path="res://spike.tscn" id="10_oqgf2"]
+[ext_resource type="PackedScene" uid="uid://b67ntesgxfekt" path="res://Scenes/spike.tscn" id="10_oqgf2"]
+[ext_resource type="PackedScene" uid="uid://bh6aqtycosm5d" path="res://Scenes/laser.tscn" id="11_qxfql"]
+[ext_resource type="PackedScene" uid="uid://bb8pg8sartecx" path="res://Scenes/timed_wall.tscn" id="12_ha31o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_6phgx")
@@ -209,5 +211,11 @@ offset = 2.0
 [node name="Spike" parent="." unique_id=84129205 instance=ExtResource("10_oqgf2")]
 position = Vector2(188, 208)
 period = 0.0
+
+[node name="laser" parent="." unique_id=1179845553 instance=ExtResource("11_qxfql")]
+position = Vector2(599, 315)
+
+[node name="TimedWall" parent="." unique_id=1419896532 instance=ExtResource("12_ha31o")]
+position = Vector2(697, 192)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
