@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ga8r2o6lw4dl"]
 
-[ext_resource type="Script" uid="uid://bhjuaub7n7pmn" path="res://crusher.gd" id="1_312g6"]
+[ext_resource type="Script" uid="uid://bhjuaub7n7pmn" path="res://Scripts/crusher.gd" id="1_312g6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nyuve"]
 size = Vector2(32, 32)

@@ -26,69 +26,57 @@ func _ready() -> void:
 		_players.append(player)
 		tweens.append(null)
 			
-func build_track(tempo: int) -> AudioStreamPlayer:
-	var sync = AudioStreamSynchronized.new()
-	sync.stream_count = STEMS.size()
-	for stem in STEMS.size():
-		var path = "res://Music/%d_%s.ogg" % [TEMPOS[tempo], STEMS[stem]]
-		if ResourceLoader.exists(path):
-			sync.set_sync_stream(stem, load(path))
-		else:
-			push_warning("Missing resource: " + path)
 	
-	var player : AudioStreamPlayer = AudioStreamPlayer.new()
-	player.stream = sync
-	player.bus = "Music"
-	add_child(player)
-	
-	return player
-	
-func set_room(room : int):
-	room = clamp(room, 0, ROOM_TIER.size() - 1)
-	wanted_tier = ROOM_TIER[room]
-	speed_change = float(ROOM_BPM[room]) / float(TEMPOS[wanted_tier])
-	wanted_layers = ROOM_LAYERS[room]
-	apply_volume(room, current_tier == -1)
-	
-	if current_tier == -1:
-		switch_to(wanted_tier)
-		apply_mask(true)
-	elif wanted_tier != current_tier:
-		switch_to(wanted_tier)
-		apply_mask(false)
-	else:
-		tween_speed()
-	
-		
-func _on_bar(n : int) -> void:
-	apply_mask(false)
+func set_room(room: int):
+	room = clampi(room, 0, ROOM_BPM.size() - 1)
+	if room == current:
+		return
+	switch_to(room)
 
-func switch_to(tier : int):
-	if speed_tween:
-		speed_tween.kill()
+func switch_to(room : int):
+	var first = current == -1
+	var last = room == ROOM_BPM.size() - 1
 	
-	var old: AudioStreamPlayer = null
 	var carry : float = 0.0
 	
-	if current_tier == -1:
-		old = _players[current_tier]
+	if not first:
 		carry = Conductor.song_beat
 	
-	finish_fade()
+	var new_player = _players[room]
 	
-	current_tier = tier
-	
-	var new_player = _players[tier]
-	new_player.pitch_scale = speed_change
-	push_volumes()
-	Conductor.start(new_player, float(TEMPOS[tier]), 4, carry)
-	
-	if old != null:
-		var secs = FINAL_CROSSFADE_SEC if tier == TEMPOS.size() -1 else CROSSFADE_SEC
-		new_player.volume_db = SILENCE_DB
-		fading_player = old
-		fade_tween = create_tween().set_parallel(true)
-		fade_tween = tween_property(new_player, "volume_dB", 0.0, secs)
-		fade_tween = tween_property(old, "volume_dB", SILENCE_DB, secs)
+	if new_player.stream == null:
+		push_warning("No track for room %d" % (room + 1))
+		return
 		
+	kill_tween(room)
 	
+	new_player.volume_db = 0.0 if first else linear_to_db(MIN_LINEAR)
+	Conductor.start(new_player, float(ROOM_BPM[room]), 4, carry)
+	
+	if not first:
+		var secs = FINAL_CROSSFADE_SEC if last else CROSSFADE_SEC
+		fade(room, 1.0, secs, false)
+		fade(current, MIN_LINEAR, secs, true)
+		
+	current = room
+	
+func fade(idx: int, to_linear: float, secs: float, stop_after: bool) -> void:
+	kill_tween(idx)
+	var p = _players[idx]
+	var from = maxf(db_to_linear(p.volume_db), MIN_LINEAR)
+	var tween = create_tween()
+	
+	tween.tween_method(
+		func(v: float): p.volume_db = linear_to_db(maxf(v, MIN_LINEAR)),
+		from, to_linear, secs)
+	
+	if stop_after:
+		tween.tween_callback(p.stop)
+		
+	tweens[idx] = tween
+	
+func kill_tween(idx : int):
+	var tween = tweens[idx]
+	if tween != null and tween.is_valid():
+		tween.kill()
+	tween[idx] = null

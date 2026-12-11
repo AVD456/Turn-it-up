@@ -8,7 +8,8 @@
 [ext_resource type="Script" uid="uid://uo5qe6edj1tl" path="res://Scripts/killzone.gd" id="5_wqkje"]
 [ext_resource type="AudioStream" uid="uid://bs0d52hoogpkq" path="res://Music/Beat.wav" id="7_754fn"]
 [ext_resource type="PackedScene" uid="uid://wve8g58bx10s" path="res://Scenes/saw.tscn" id="8_754fn"]
-[ext_resource type="PackedScene" uid="uid://ga8r2o6lw4dl" path="res://crusher.tscn" id="9_bvt00"]
+[ext_resource type="PackedScene" uid="uid://ga8r2o6lw4dl" path="res://Scenes/crusher.tscn" id="9_bvt00"]
+[ext_resource type="PackedScene" uid="uid://b67ntesgxfekt" path="res://spike.tscn" id="10_oqgf2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_6phgx")
@@ -197,5 +198,16 @@ position = Vector2(327, 121)
 
 [node name="Crusher" parent="." unique_id=131367293 instance=ExtResource("9_bvt00")]
 position = Vector2(368, 145)
+
+[node name="Spike2" parent="." unique_id=671543159 instance=ExtResource("10_oqgf2")]
+position = Vector2(270, 208)
+
+[node name="Spike3" parent="." unique_id=1201136909 instance=ExtResource("10_oqgf2")]
+position = Vector2(290, 208)
+offset = 2.0
+
+[node name="Spike" parent="." unique_id=84129205 instance=ExtResource("10_oqgf2")]
+position = Vector2(188, 208)
+period = 0.0
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

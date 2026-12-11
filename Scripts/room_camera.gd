@@ -18,6 +18,7 @@ func _ready() -> void:
 		GameState.curret_room = current.room_index
 		GameState.spawn_position = current.spawn_point()
 		global_position = clamp_camera(current.rect())
+		#Music.set_room(current.room_index)
 		
 func _process(delta: float) -> void:
 	if player == null or _transitioning:
@@ -37,7 +38,7 @@ func _process(delta: float) -> void:
 func clamp_camera(rect : Rect2) -> Vector2:
 	var half = VIEW / 2
 	var low = rect.position + half
-	var high = rect.position - half
+	var high = rect.end - half
 	
 	return Vector2(
 		clampf(player.global_position.x, low.x, max(low.x, high.x)),
@@ -55,6 +56,7 @@ func _enter_room(room : Room):
 	
 	GameState.curret_room = room.room_index
 	GameState.spawn_position = room.spawn_point()
+	Music.set_room(room.room_index)
 	
 	transition(room)
 	

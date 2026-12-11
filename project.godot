@@ -15,10 +15,15 @@ run/main_scene="uid://btk2202f0lwot"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://ewok4wropbr7"
+
 [autoload]
 
 GameState="*uid://btn6v0qwec0ns"
 Conductor="*uid://ddq6ccywcr3no"
+Music="*uid://bhutdimx4kbq7"
 
 [display]
 

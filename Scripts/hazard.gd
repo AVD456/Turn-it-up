@@ -17,6 +17,10 @@ func _process(delta: float) -> void:
 func update(cycle : float):
 	pass
 	
+func player_overlapping(area : Area2D):
+	for body in area.get_overlapping_bodies():
+		if body.is_in_group("player"):
+			body.die()
 	
 func _on_hit(body : Node):
 	if body.is_in_group("player"):

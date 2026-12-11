@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b67ntesgxfekt"]
+
+[ext_resource type="Script" uid="uid://djnki8s8qd7x3" path="res://Scripts/spike.gd" id="1_8ryga"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pe76i"]
+size = Vector2(16, 4)
+
+[node name="Spike" type="Node2D" unique_id=671543159]
+script = ExtResource("1_8ryga")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=758835132]
+
+[node name="Polygon2D" type="Polygon2D" parent="Sprite" unique_id=1975987492]
+polygon = PackedVector2Array(-10, 0, -5, -7, 0, 0, 5, -7, 10, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1234532889]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1966571400]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_pe76i")
